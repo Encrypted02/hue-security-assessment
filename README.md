@@ -160,7 +160,7 @@ curl -sk http://192.168.1.171/api/$KEY/config | jq '.whitelist'
 
 | Client Name | Last Active | Notes |
 |---|---|---|
-| `Hue#UserA's iPhone` | 2022-02-21 | Unknown user — not the owner |
+| `Hue#Owner's old iPhone` | 2022-02-21 | Owner's previous phone. Key never revoked |
 | `Hue Essentials#AFTMM` | 2022-08-28 | Amazon Fire TV integration |
 | `Hue#Owner's iPhone` | 2022-10-05 | Owner's device |
 | `HueSyncMusic` | 2026-01-24 | Active — music sync app |
@@ -169,7 +169,7 @@ curl -sk http://192.168.1.171/api/$KEY/config | jq '.whitelist'
 | `Hue#iPhone` | 2026-03-08 | Active today |
 | `kali#recon` | 2026-03-08 | This assessment |
 
-**Key finding:** A client named "UserA" registered two API keys in February 2022. This indicates a third party had physical access to the bridge at some point. Their keys remain active and were never revoked — a persistent unauthorized access risk.
+**Key finding:** Two API keys registered in February 2022 from a previous phone are still active and were never revoked. Stale keys from retired or lost devices are a persistent risk: anyone who ever gets that phone, its backup, or its stored key keeps full control of the bridge until the key is removed.
 
 **Key sprawl:** 23 total keys across 4 years. No evidence of any key rotation or revocation policy.
 
@@ -206,7 +206,7 @@ In an enterprise or smart building context this maps to **physical environment m
 | 1 | Device info exposed via unauthenticated API | Low | No |
 | 2 | CLIP debug console exposed on LAN | Medium | No |
 | 3 | No rate limiting on API key registration endpoint | Low | No |
-| 4 | Stale third-party API keys never revoked (23 total) | Medium | Yes |
+| 4 | Stale API keys from old devices never revoked (23 total) | Medium | Yes |
 | 5 | API keys transmitted over HTTP (port 80) | Medium | N/A |
 | 6 | Full device control once API key obtained | Critical | Yes |
 
